@@ -52,5 +52,13 @@ def sapa(nama: str):
     return {"pesan": f"Halo, {nama}!"}
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(body: MatkulIn):
+    if any(m["kode"] == body.kode for m in DATA):
+        raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    baru = {"id": len(DATA) + 1, **body.model_dump()}
+    DATA.append(baru)
+    return baru
+
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
