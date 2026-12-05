@@ -12,6 +12,7 @@ export default function Beranda() {
   const [matkul, setMatkul] = useState([]);
   const [memuat, setMemuat] = useState(true);
   const [galat, setGalat] = useState("");
+  const [galatKolom, setGalatKolom] = useState({});
 
   const [kode, setKode] = useState("");
   const [nama, setNama] = useState("");
@@ -39,12 +40,34 @@ export default function Beranda() {
   async function tambahMatkul(e) {
     e.preventDefault();
     setGalat("");
+    setGalatKolom({});
+
     try {
       const res = await fetch(`${API_URL}/matkul`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kode, nama, sks: Number(sks) }),
+        body: JSON.stringify({
+          kode,
+          nama,
+          sks: sks === "" ? "" : Number(sks),
+        }),
       });
+
+      if (res.status === 422) {
+        const body = await res.json();
+        const petaGalat = {};
+        if (Array.isArray(body.detail)) {
+          for (const item of body.detail) {
+            const kolom = item.loc?.[item.loc.length - 1];
+            if (kolom && !petaGalat[kolom]) {
+              petaGalat[kolom] = item.msg;
+            }
+          }
+        }
+        setGalatKolom(petaGalat);
+        return;
+      }
+
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(
@@ -53,6 +76,7 @@ export default function Beranda() {
             : `Gagal menambah data (${res.status})`
         );
       }
+
       setKode("");
       setNama("");
       setSks("3");
@@ -80,30 +104,48 @@ export default function Beranda() {
       <h1>Mata Kuliah (KRS)</h1>
 
       <form onSubmit={tambahMatkul} noValidate style={{ marginBottom: "1.5rem" }}>
-        <div style={{ marginBottom: 8 }}>
+        <div style={{ marginBottom: 10 }}>
           <label>Kode: </label>
           <input
             value={kode}
             onChange={(e) => setKode(e.target.value)}
             placeholder="IF25-22101"
           />
+          {galatKolom.kode && (
+            <p style={{ color: "crimson", fontSize: "0.875rem", margin: "4px 0 0" }}>
+              {galatKolom.kode}
+            </p>
+          )}
         </div>
-        <div style={{ marginBottom: 8 }}>
+
+        <div style={{ marginBottom: 10 }}>
           <label>Nama: </label>
           <input
             value={nama}
             onChange={(e) => setNama(e.target.value)}
             placeholder="Nama mata kuliah"
           />
+          {galatKolom.nama && (
+            <p style={{ color: "crimson", fontSize: "0.875rem", margin: "4px 0 0" }}>
+              {galatKolom.nama}
+            </p>
+          )}
         </div>
-        <div style={{ marginBottom: 8 }}>
+
+        <div style={{ marginBottom: 10 }}>
           <label>SKS: </label>
           <input
             type="number"
             value={sks}
             onChange={(e) => setSks(e.target.value)}
           />
+          {galatKolom.sks && (
+            <p style={{ color: "crimson", fontSize: "0.875rem", margin: "4px 0 0" }}>
+              {galatKolom.sks}
+            </p>
+          )}
         </div>
+
         <button type="submit">Tambah Mata Kuliah</button>
       </form>
 
