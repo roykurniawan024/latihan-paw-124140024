@@ -70,4 +70,12 @@ def ubah_matkul(kode: str, body: MatkulIn):
             return terbaru
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
 
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA.pop(i)
+            return
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
