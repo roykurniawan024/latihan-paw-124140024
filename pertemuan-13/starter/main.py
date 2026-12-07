@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 import httpx
@@ -24,6 +25,7 @@ class Ringkasan(BaseModel):
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas_pengumuman(masukan: TeksIn):
     if MODE == "tiruan":
+        await asyncio.sleep(3)
         return Ringkasan(
             poin=[
                 "Pengumuman berisi informasi jadwal dan ketentuan kegiatan kampus.",
