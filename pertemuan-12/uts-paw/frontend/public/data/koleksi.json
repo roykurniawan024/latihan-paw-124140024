@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "judul": "Agak Laen",
+    "kategori": "Komedi",
+    "sutradara": "Muhadkly Acho",
+    "tahunRilis": 2024,
+    "rating": "9"
+  },
+  {
+    "id": "2",
+    "judul": "Gadis Kretek",
+    "kategori": "Drama",
+    "sutradara": "Kamila Andini",
+    "tahunRilis": 2023,
+    "rating": "8"
+  },
+  {
+    "id": "3",
+    "judul": "Mencuri Raden Saleh",
+    "kategori": "Aksi",
+    "sutradara": "Angga Dwimas Sasongko",
+    "tahunRilis": 2022,
+    "rating": "9"
+  },
+  {
+    "id": "4",
+    "judul": "Jumbo",
+    "kategori": "Animasi",
+    "sutradara": "Ryan Adriandhy",
+    "tahunRilis": 2025,
+    "rating": "9"
+  },
+  {
+    "id": "5",
+    "judul": "Keluarga Cemara",
+    "kategori": "Drama",
+    "sutradara": "Yandy Laurens",
+    "tahunRilis": 2019,
+    "rating": "8"
+  },
+  {
+    "id": "6",
+    "judul": "Avengers Doomsday",
+    "kategori": "Aksi",
+    "sutradara": "Anthony dan Joe Russo",
+    "tahunRilis": 2026,
+    "rating": "9"
+  },
+  {
+    "id": "7",
+    "judul": "Spider-Man Brand New Day",
+    "kategori": "Aksi",
+    "sutradara": "Destin Daniel Cretton",
+    "tahunRilis": 2026,
+    "rating": "9"
+  },
+  {
+    "id": "8",
+    "judul": "KKN di Desa Penari",
+    "kategori": "Horror",
+    "sutradara": "Awi Suryadi",
+    "tahunRilis": 2022,
+    "rating": "8"
+  },
+  {
+    "id": "9",
+    "judul": "Ice Cold Jessica Wongso",
+    "kategori": "Dokumenter",
+    "sutradara": "Rob Sixsmith",
+    "tahunRilis": 2023,
+    "rating": "8"
+  },
+  {
+    "id": "10",
+    "judul": "Inside Out 2",
+    "kategori": "Animasi",
+    "sutradara": "Kelsey Mann",
+    "tahunRilis": 2024,
+    "rating": "9"
+  }
+]

@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap');
+
+.kerangka {
+  background: #141414;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #f5f5f5;
+  font-family: 'poppins', sans-serif;
+}
+
+.kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+}
+
+.kepala strong,
+.isi h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.kepala strong {
+  color: #e50914;
+  font-size: 1.8rem;
+}
+
+.isi h1 {
+  font-size: 2.2rem;
+  margin-top: 0;
+}
+
+.menu {
+  display: flex;
+  gap: 1rem;
+}
+
+.menu a {
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.menu a.active {
+  font-weight: 600;
+  color: #e50914;
+}
+
+.isi {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.kaki {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #dcdcdc;
+  color: #57606a;
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.aksi {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.isi dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.isi dt {
+  font-weight: 600;
+}
+
+.isi dd {
+  margin: 0;
+}
+
+.daftar-kartu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.kartu {
+  padding: 1rem;
+  background: #1f1f1f;
+  border: 1px solid #333333;
+  border-left: 4px solid #e50914;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.kartu h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.kartu a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.kartu:hover {
+  transform: scale(1.04);
+}
+
+.kartu a:hover {
+  color: #e50914;
+}
+
+.kartu p {
+  margin: 0;
+  color: #9ca3af;
+}
+
+.alat-koleksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.alat-koleksi input,
+.alat-koleksi select {
+  background: #1f1f1f;
+  color: #f5f5f5;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  font: inherit;
+}
+
+@media (max-width: 768px) {
+  .kepala {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .daftar-kartu {
+    grid-template-columns: 1fr;
+  }
+}
+
+#header-tontonan {
+  background: #0b0b0b;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+#main-tontonan {
+  box-sizing: border-box;
+}
+
+#footer-tontonan {
+  text-align: center;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.tombol-film {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.4rem;
+  background: #e50914;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.aksi button {
+  padding: 0.45rem 1rem;
+  background: #e50914;
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.aksi a,
+.isi p a {
+  color: #e50914;
+  text-decoration: none;
+}
